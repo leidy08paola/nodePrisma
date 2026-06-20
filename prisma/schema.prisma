@@ -1,0 +1,45 @@
+// Esquema primas - taskuth
+
+// definir las tablas: user (Usuarios) y task (Tareas)
+
+// relacion : un ususraio tiene muchas tareas (1:N)
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+// Modelos
+
+//Mmodelo: Usuarios
+
+model User {
+  id       Int      @id @default(autoincrement())
+  email    String   @unique
+  password String
+  name     String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  // relacio  cada usuario tiene muchas Tareas
+
+  tasks Task[]
+}
+
+model Task {
+  id          Int      @id @default(autoincrement())
+  title       String
+  description String
+  complete    Boolean  @default(false)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  //relacion : cada tarea pertenece a un usuario
+
+  userId Int
+  user   User @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
